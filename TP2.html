@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP2 Frontend HTML/JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+    
+    <h1>TP2: Frontend HTML / JavaScript</h1>
+
+    <section>
+        <h2>1. Changer de style au clic</h2>
+        <div id="colorDiv" class="box">Div dont la couleur change</div>
+        <button id="changeColorBtn">Changer la couleur</button>
+    </section>
+
+    <section>
+        <h2>2. Afficher / Masquer le texte</h2>
+        <p id="myParagraph" class="box">Bonjour! je suis une étudiante en ingénierie logicielle</p>
+        <button id="toggleBtn">Masquer</button>
+    </section>
+
+    <section>
+        <h2>3. Formulaire de validation</h2>
+        <form id="contactForm">
+            <label>Nom :</label>
+            <input type="text" id="name" required>
+            <label>Email :</label>
+            <input type="email" id="email" required>
+            <button type="submit">Envoyer</button>
+        </form>
+        <p id="formMessage"></p>
+    </section>
+
+    <section>
+        <h2>4. Calculateur</h2>
+        <!-- Écran d'affichage -->
+        <div class="calculator">
+        <input type="text" id="display" disabled>
+
+        <!-- Boutons de la calculatrice -->
+        <div class="buttons">
+            <button class="btn" onclick="clearDisplay()">C</button>
+            <button class="btn" onclick="appendValue('/')">/</button>
+            <button class="btn" onclick="appendValue('*')">*</button>
+            <button class="btn" onclick="deleteLast()">⌫</button>
+
+            <button class="btn" onclick="appendValue('7')">7</button>
+            <button class="btn" onclick="appendValue('8')">8</button>
+            <button class="btn" onclick="appendValue('9')">9</button>
+            <button class="btn" onclick="appendValue('-')">-</button>
+
+            <button class="btn" onclick="appendValue('4')">4</button>
+            <button class="btn" onclick="appendValue('5')">5</button>
+            <button class="btn" onclick="appendValue('6')">6</button>
+            <button class="btn" onclick="appendValue('+')">+</button>
+
+            <button class="btn" onclick="appendValue('1')">1</button>
+            <button class="btn" onclick="appendValue('2')">2</button>
+            <button class="btn" onclick="appendValue('3')">3</button>
+            <button class="btn" onclick="calculateResult()">=</button>
+
+            <button class="btn zero" onclick="appendValue('0')">0</button>
+            <button class="btn" onclick="appendValue('.')">.</button>
+        </div>
+    </div>
+    </section>
+
+    <section>
+        <h2>5. Carousel d'images</h2>
+        <div class="carousel">
+        <img id="carouselImage" src="c:\Users\Safae\Downloads\paysage-naturel-avec-vue-sur-la-plage.jpg" alt="Image">
+        <div class="controls">
+            <button onclick="prevImage()">Précédent</button>
+            <button onclick="nextImage()">Suivant</button>
+        </div>
+    </div>
+    </section>
+
+    <section>
+        <h2>6. Menu déroulant animé</h2>
+        <div class="menu">
+            <div class="menu-title" onclick="toggleMenu()">☰ Menu</div>
+            <ul id="menuList">
+                <li>Accueil</li>
+                <li>Services</li>
+                <li>Contact</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Timer en temps réel</h2>
+        <p>Temps écoulé : <span id="timer">0</span> secondes</p>
+    </section>
+
+    <section>
+        <h2>8. Evénements de souris</h2>
+        <div id="souris" class="div">Passez la souris ici</div>
+    </section>
+
+    <section>
+        <h2>9. To-do list interactive</h2>
+        <div class="todo-form">
+            <input type="text" id="taskInput" placeholder="Ajouter une tâche..." />
+            <button id="addTaskBtn">Ajouter</button> 
+        </div>
+        <ul id="taskList"></ul>
+    </section>
+
+    <section id="modal-section">
+        <h2>10. Modal de notification</h2>
+        <button id="openModalBtn">Ouvrir la modale</button>
+
+        <!-- Modal -->
+        <div id="myModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+            <div class="modal-content">
+                <h3 id="modalTitle">Titre de la modale</h3>
+                <p>Voici un message important.</p>
+                <div class="modal-actions">
+                    <button id="closeModalBtn">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="filter">
+        <h2>11. Filtrage de tableau</h2>
+        <input type="text" id="searchInput" placeholder="Rechercher un produit..."/>
+        <ul id="productList">
+            <li class="product">Ordinateur Portable</li>
+            <li class="product">Smartphone</li>
+            <li class="product">Casque Audio</li>
+            <li class="product">Ecran LED</li>
+            <li class="product">Clavier Mécanique</li>
+            <li class="product">Souris Sans Fil</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>12. Responsive Page avec JavaScript</h2>
+        <div id="container">
+            <div class="box">Bloc 1</div>
+            <div class="box">Bloc 2</div>
+            <div class="box">Bloc 3</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>13. Barre de progression</h2>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <button id="start-btn">Démarrer la progression</button>
+    </section>
+
+    <section>
+        <h2>14. Drag and Drop</h2>
+        <div class="container">
+            <div id="source" class="zone">
+                <div id="item" class="item" draggable="true">Elément à déplacer</div>
+            </div>
+            <div id="target" class="zone">Déposer ici</div>
+        </div>
+    </section>
+
+    <section id="zoneTheme">
+        <h2>15. Thème clair/sombre</h2>
+        <button id="toggle-theme">Basculer le thème</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
